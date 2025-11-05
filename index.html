@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f1020; --bg2:#181b3a; --acc:#7c5cff; --acc2:#20e3b2; --text:#f5f7ff;
+      --glass: rgba(255,255,255,0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      font-family:Poppins,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+      background: radial-gradient(1200px 800px at 80% 10%, #1d214f 0%, transparent 60%),
+                  radial-gradient(900px 600px at 10% 90%, #14203a 0%, transparent 60%),
+                  linear-gradient(120deg, var(--bg1), var(--bg2));
+      color:var(--text);
+      overflow:hidden;
+    }
+
+    /* Animated background blobs */
+    .blob{
+      position:absolute; filter: blur(60px); opacity:.5; mix-blend-mode:screen;
+      border-radius:50%;
+      animation: float 18s ease-in-out infinite;
+      will-change: transform;
+    }
+    .b1{ width:360px; height:360px; background:conic-gradient(from 0deg,var(--acc),transparent);
+         top:-80px; right:-60px; animation-duration: 22s;}
+    .b2{ width:420px; height:420px; background:radial-gradient(circle,var(--acc2),transparent 60%);
+         bottom:-120px; left:-80px; animation-duration: 26s; animation-delay:-4s;}
+    .b3{ width:280px; height:280px; background:radial-gradient(circle,#ff6b6b,transparent 60%);
+         top:40%; left:55%; animation-duration: 30s; animation-delay:-8s;}
+
+    @keyframes float{
+      0%,100%{ transform: translate(0,0) scale(1);}
+      50%{ transform: translate(20px,-30px) scale(1.08);}
+    }
+
+    /* Center card */
+    .wrap{
+      position:relative; height:100%; display:grid; place-items:center; padding:24px;
+    }
+    .card{
+      width:min(680px,92vw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:28px;
+      padding:48px 36px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      text-align:center;
+      animation: rise .9s ease-out both;
+    }
+    @keyframes rise{
+      from{ opacity:0; transform: translateY(18px) scale(.98);}
+      to{ opacity:1; transform: translateY(0) scale(1);}
+    }
+
+    h1{
+      font-size: clamp(32px, 5vw, 60px);
+      line-height:1.05; margin:0 0 14px; font-weight:800;
+      letter-spacing: .5px;
+      background: linear-gradient(90deg, #fff, #cfd3ff, #e6fff7);
+      -webkit-background-clip: text; background-clip:text; color: transparent;
+      animation: shine 5s linear infinite;
+      background-size: 200% 100%;
+    }
+    @keyframes shine{ to{ background-position:200% 0; } }
+
+    p{
+      margin:0 auto 28px;
+      max-width:48ch; opacity:.9; font-size:clamp(14px,2.5vw,18px);
+    }
+
+    .cta{
+      --ring: 0 0 0 0 rgba(124,92,255,0.5);
+      appearance:none; border:none; cursor:pointer;
+      padding:14px 22px; border-radius:14px;
+      font-weight:700; font-size:16px;
+      color:#0b0b12;
+      background: linear-gradient(180deg, #a996ff, #7c5cff);
+      box-shadow: 0 10px 24px rgba(124,92,255,.35), var(--ring);
+      transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+      position:relative; overflow:hidden;
+    }
+    .cta span{ position:relative; z-index:2;}
+    .cta:before{
+      content:""; position:absolute; inset:0; background:
+      radial-gradient(220px 80px at var(--x,50%) var(--y,50%), rgba(255,255,255,.45), transparent 40%);
+      opacity:0; transition: opacity .2s ease;
+    }
+    .cta:hover{ transform: translateY(-2px) scale(1.02); filter:saturate(1.05);
+      box-shadow: 0 16px 36px rgba(124,92,255,.45), var(--ring);}
+    .cta:hover:before{ opacity:1; }
+    .cta:active{ transform: translateY(0) scale(.99); }
+
+    /* subtle helper text */
+    .hint{ font-size:12px; opacity:.65; margin-top:12px; }
+
+    /* keyboard cue animation */
+    @media (hover:hover){
+      .card{ animation: rise .9s ease-out both, hoverlift 3.5s ease-in-out 1.2s infinite; }
+      @keyframes hoverlift{
+        0%,100%{ transform: translateY(0); }
+        50%{ transform: translateY(-6px); }
+      }
+    }
+
+    /* accessibility focus ring */
+    .cta:focus-visible{
+      outline:none;
+      box-shadow: 0 16px 36px rgba(124,92,255,.45), 0 0 0 6px rgba(124,92,255,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <main class="wrap">
+    <section class="card">
+      <h1>Welcome to our website</h1>
+      <p>
+        Smooth animations, glassy UI, and zero bloat. Tap the button to continue.
+      </p>
+
+      <a class="cta" href="not-capable.html" id="go">
+        <span>Continue</span>
+      </a>
+      <div class="hint">Press Enter to continue</div>
+    </section>
+  </main>
+
+  <script>
+    // Pointer-based light effect on button
+    const btn = document.querySelector('.cta');
+    btn.addEventListener('pointermove', e=>{
+      const rect = btn.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(2) + '%';
+      const y = ((e.clientY - rect.top) / rect.height * 100).toFixed(2) + '%';
+      btn.style.setProperty('--x', x);
+      btn.style.setProperty('--y', y);
+    });
+
+    // Keyboard support: Enter triggers the link
+    const go = document.getElementById('go');
+    window.addEventListener('keydown', (e)=>{
+      if (e.key === 'Enter') go.click();
+    });
+  </script>
+</body>
+</html>
